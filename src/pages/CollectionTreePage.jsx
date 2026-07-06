@@ -9,7 +9,7 @@ export function CollectionTreePage() {
     <div className="bg-light">
       <CollectionTreeHero />
       <CollectionTreeFeatures />
-      <CollectionTreeShowcase />
+      {/* <CollectionTreeShowcase /> */}
       <CollectionTreeReviews />
       <CollectionTreePricing />
     </div>
