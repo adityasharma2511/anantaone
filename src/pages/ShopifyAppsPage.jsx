@@ -3,12 +3,14 @@ import { motion } from 'framer-motion';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { PageSeo } from '@/components/seo/PageSeo';
 import { publishedShopifyApps } from '@/data/products';
 import { ROUTES } from '@/constants/routes';
 
 export function ShopifyAppsPage() {
   return (
     <section className="section-padding section-light min-h-[calc(100dvh-5rem)] !pt-40 sm:!pt-44 lg:!pt-48">
+      <PageSeo page="shopify" />
       <Container>
         <SectionHeading
           label="Shopify Apps"

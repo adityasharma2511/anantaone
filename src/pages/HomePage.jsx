@@ -6,10 +6,12 @@ import { Process } from '@/components/sections/Process';
 import { WhyChooseUs } from '@/components/sections/WhyChooseUs';
 import { About } from '@/components/sections/About';
 import { CTA } from '@/components/sections/CTA';
+import { PageSeo } from '@/components/seo/PageSeo';
 
 export function HomePage() {
   return (
     <>
+      <PageSeo page="home" />
       <Hero />
       <Stats />
       <Services />
