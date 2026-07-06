@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-scroll';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
+import { Link as ScrollLink } from 'react-scroll';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { navItems } from '@/data/navigation';
+import { ROUTES } from '@/constants/routes';
 import { SECTION_IDS } from '@/constants/theme';
 import { useEnquiryModal } from '@/hooks/useEnquiryModal';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
@@ -16,8 +18,11 @@ const sectionIds = Object.values(SECTION_IDS);
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const activeSection = useScrollSpy(sectionIds);
+  const location = useLocation();
+  const isHome = location.pathname === ROUTES.home;
+  const activeSection = useScrollSpy(sectionIds, isHome ? 100 : Number.MAX_SAFE_INTEGER);
   const { openModal } = useEnquiryModal();
+  const showSolidHeader = scrolled || !isHome;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -33,6 +38,10 @@ export function Navbar() {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
+
   const scrollProps = {
     spy: true,
     smooth: true,
@@ -40,42 +49,63 @@ export function Navbar() {
     duration: 500,
   };
 
+  const navLinkClass = (isActive) =>
+    cn(
+      'relative cursor-pointer px-3 py-2 text-sm font-medium transition-colors',
+      showSolidHeader ? 'text-muted hover:text-white' : 'text-muted hover:text-white',
+      isActive && 'text-white',
+    );
+
+  const renderNavLink = (item, className, onNavigate) => {
+    if (isHome) {
+      return (
+        <ScrollLink
+          to={item.to}
+          {...scrollProps}
+          onClick={onNavigate}
+          className={className}
+        >
+          {item.label}
+        </ScrollLink>
+      );
+    }
+
+    return (
+      <RouterLink
+        to={`${ROUTES.home}#${item.to}`}
+        onClick={onNavigate}
+        className={className}
+      >
+        {item.label}
+      </RouterLink>
+    );
+  };
+
   return (
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300',
-        scrolled
+        showSolidHeader
           ? 'border-white/10 bg-[#07091a] shadow-lg shadow-black/40'
           : 'border-transparent bg-transparent',
       )}
     >
       <Container>
         <nav className="flex h-[72px] items-center justify-between lg:h-20">
-          <Link
-            to={SECTION_IDS.home}
-            {...scrollProps}
-            className="cursor-pointer"
-            aria-label="Go to home"
-          >
+          <RouterLink to={ROUTES.home} className="cursor-pointer" aria-label="Go to home">
             <Logo variant="header" />
-          </Link>
+          </RouterLink>
 
           <ul className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  {...scrollProps}
-                  className={cn(
-                    'relative cursor-pointer px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-white',
-                    activeSection === item.to && 'text-white',
-                  )}
-                >
-                  {item.label}
-                  {activeSection === item.to && (
-                    <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple" />
-                  )}
-                </Link>
+              <li key={item.to} className="relative">
+                {renderNavLink(
+                  item,
+                  navLinkClass(isHome && activeSection === item.to),
+                )}
+                {isHome && activeSection === item.to && (
+                  <span className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple" />
+                )}
               </li>
             ))}
           </ul>
@@ -112,17 +142,14 @@ export function Navbar() {
               <ul className="flex flex-col gap-1">
                 {navItems.map((item) => (
                   <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      {...scrollProps}
-                      onClick={() => setIsOpen(false)}
-                      className={cn(
-                        'block cursor-pointer rounded-lg px-3 py-3 text-base font-medium text-muted transition-colors hover:bg-white/5 hover:text-white',
-                        activeSection === item.to && 'text-white',
-                      )}
-                    >
-                      {item.label}
-                    </Link>
+                    {renderNavLink(
+                      item,
+                      cn(
+                        'block rounded-lg px-3 py-3 text-base font-medium text-muted transition-colors hover:bg-white/5 hover:text-white',
+                        isHome && activeSection === item.to && 'text-white',
+                      ),
+                      () => setIsOpen(false),
+                    )}
                   </li>
                 ))}
               </ul>

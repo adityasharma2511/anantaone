@@ -1,30 +1,53 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { Hero } from '@/components/sections/Hero';
-import { Stats } from '@/components/sections/Stats';
-import { Services } from '@/components/sections/Services';
-import { Products } from '@/components/sections/Products';
-import { Process } from '@/components/sections/Process';
-import { WhyChooseUs } from '@/components/sections/WhyChooseUs';
-import { About } from '@/components/sections/About';
-import { CTA } from '@/components/sections/CTA';
+import { ScrollToTop } from '@/components/layout/ScrollToTop';
+import { HomePage } from '@/pages/HomePage';
+import { ShopifyAppsPage } from '@/pages/ShopifyAppsPage';
+import { CollectionTreePage } from '@/pages/CollectionTreePage';
+import { ROUTES } from '@/constants/routes';
 
-function App() {
+function AppLayout({ children }) {
   return (
     <>
       <Navbar />
-      <main>
-        <Hero />
-        <Stats />
-        <Services />
-        <Products />
-        <Process />
-        <WhyChooseUs />
-        <About />
-        <CTA />
-      </main>
+      <main>{children}</main>
       <Footer />
     </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route
+          path={ROUTES.home}
+          element={
+            <AppLayout>
+              <HomePage />
+            </AppLayout>
+          }
+        />
+        <Route
+          path={ROUTES.shopify}
+          element={
+            <AppLayout>
+              <ShopifyAppsPage />
+            </AppLayout>
+          }
+        />
+        <Route
+          path={ROUTES.collectionTree}
+          element={
+            <AppLayout>
+              <CollectionTreePage />
+            </AppLayout>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

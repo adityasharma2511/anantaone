@@ -1,7 +1,7 @@
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ProductCard } from '@/components/ui/ProductCard';
-import { products } from '@/data/products';
+import { homeProducts } from '@/data/products';
 import { SECTION_IDS } from '@/constants/theme';
 
 export function Products() {
@@ -16,13 +16,14 @@ export function Products() {
         />
 
         <div className="grid gap-6 lg:gap-8">
-          {products.map((product, index) => (
+          {homeProducts.map((product, index) => (
             <ProductCard
               key={product.id}
               name={product.name}
               description={product.description}
               image={product.image}
               appStoreUrl={product.appStoreUrl}
+              learnMoreUrl={product.detailPath}
               index={index}
             />
           ))}

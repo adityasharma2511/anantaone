@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function ProductCard({
@@ -7,6 +8,7 @@ export function ProductCard({
   description,
   image,
   appStoreUrl,
+  learnMoreUrl,
   index = 0,
   className,
 }) {
@@ -36,15 +38,26 @@ export function ProductCard({
         <p className="mt-3 text-sm leading-relaxed text-light-muted sm:text-base">
           {description}
         </p>
-        <a
-          href={appStoreUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-light-border bg-white px-5 text-sm font-medium text-light-heading transition-all duration-200 hover:border-accent-blue/40 hover:text-accent-blue"
-        >
-          View on Shopify App Store
-          <ExternalLink className="h-4 w-4" />
-        </a>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href={appStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-light-border bg-white px-5 text-sm font-medium text-light-heading transition-all duration-200 hover:border-accent-blue/40 hover:text-accent-blue"
+          >
+            View on Shopify App Store
+            <ExternalLink className="h-4 w-4" />
+          </a>
+          {learnMoreUrl && (
+            <Link
+              to={learnMoreUrl}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-accent-blue to-accent-purple px-5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            >
+              Learn More
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
+        </div>
       </div>
     </motion.article>
   );
