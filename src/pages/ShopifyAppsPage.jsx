@@ -8,7 +8,7 @@ import { ROUTES } from '@/constants/routes';
 
 export function ShopifyAppsPage() {
   return (
-    <section className="section-padding section-light min-h-[calc(100dvh-5rem)] pt-28 lg:pt-32">
+    <section className="section-padding section-light min-h-[calc(100dvh-5rem)] !pt-40 sm:!pt-44 lg:!pt-48">
       <Container>
         <SectionHeading
           label="Shopify Apps"
