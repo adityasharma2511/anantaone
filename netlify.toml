@@ -12,6 +12,11 @@
   status = 200
 
 [[redirects]]
+  from = "/shopify/collectiontree"
+  to = "/shopify/collection-tree"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

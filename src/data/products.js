@@ -6,7 +6,7 @@ import storeRadarImg from '@/assets/images/store-radar.png';
 export const shopifyApps = [
   {
     id: 'collection-tree',
-    slug: 'collectiontree',
+    slug: 'collection-tree',
     name: 'Collection Tree',
     description:
       'Organize and showcase your product collections with an intuitive tree-based navigation. Help customers discover products faster and boost conversion rates.',
