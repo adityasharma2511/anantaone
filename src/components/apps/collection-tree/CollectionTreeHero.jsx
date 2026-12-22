@@ -11,8 +11,8 @@ import collectionTreeImg from '@/assets/images/collection-tree.png';
 export function CollectionTreeHero() {
   return (
     <section className="relative overflow-hidden bg-[#07091a] pb-16 pt-40 sm:pb-20 sm:pt-44 lg:pb-24 lg:pt-48">
-      <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-accent-purple/20 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-24 top-1/3 h-72 w-72 rounded-full bg-accent-blue/15 blur-[100px]" />
+      <div className="pointer-events-none absolute -left-24 top-0 h-64 w-64 rounded-full bg-secondary/10 blur-[96px]" />
+      <div className="pointer-events-none absolute -right-20 top-1/3 h-56 w-56 rounded-full bg-primary/8 blur-[88px]" />
 
       <Container>
       <nav className="relative mb-10 text-sm text-muted" aria-label="Breadcrumb">
@@ -25,11 +25,11 @@ export function CollectionTreeHero() {
           <li aria-hidden="true">/</li>
           <li>
             <Link to={ROUTES.shopify} className="transition-colors hover:text-white">
-              Shopify Apps
+              Products
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="font-medium text-white">Collection Tree</li>
+          <li className="font-medium text-white">{collectionTreeApp.name}</li>
         </ol>
       </nav>
 
@@ -52,7 +52,7 @@ export function CollectionTreeHero() {
             />
             <div>
               <h1 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
-                {collectionTreeApp.name}
+                {collectionTreeApp.fullName}
               </h1>
               <p className="mt-1 text-sm text-muted sm:text-base">by Ananta One</p>
             </div>
@@ -102,13 +102,13 @@ export function CollectionTreeHero() {
           transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
         >
-          <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-accent-blue/20 to-accent-purple/20 blur-2xl" />
+          <div className="brand-glow-frame absolute -inset-4 rounded-3xl blur-2xl" />
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b1220] p-3 shadow-2xl shadow-black/40 sm:p-4">
             <div className="mb-3 flex items-center gap-2 border-b border-white/10 pb-3">
               <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-              <span className="ml-2 text-xs text-muted">Collection Tree — Admin Preview</span>
+              <span className="ml-2 text-xs text-muted">Collection Tree · Admin Preview</span>
             </div>
             <img
               src={collectionTreeImg}

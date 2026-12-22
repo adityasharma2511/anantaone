@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { PageSeo } from '@/components/seo/PageSeo';
+import { ShopifyAppStoreBadgeLink } from '@/components/ui/ShopifyAppStoreBadgeLink';
 import { publishedShopifyApps } from '@/data/products';
 import { ROUTES } from '@/constants/routes';
 
@@ -13,9 +14,9 @@ export function ShopifyAppsPage() {
       <PageSeo page="shopify" />
       <Container>
         <SectionHeading
-          label="Shopify Apps"
-          title="Apps Built by Ananta One"
-          subtitle="Explore our Shopify apps — crafted from real merchant pain points to help stores convert and scale."
+          label="Products"
+          title="Software Products by Ananta One"
+          subtitle="Production-ready tools we own and support, including Collection Tree for Shopify merchants."
           variant="light"
         />
 
@@ -43,25 +44,29 @@ export function ShopifyAppsPage() {
                 {app.description}
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                {app.useAppStoreBadge ? (
+                  <ShopifyAppStoreBadgeLink href={app.appStoreUrl} />
+                ) : (
+                  <a
+                    href={app.appStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-light-border bg-white px-5 text-sm font-medium text-light-heading transition-all duration-200 hover:border-accent-blue/40 hover:text-accent-blue"
+                  >
+                    View on App Store
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                )}
                 {app.detailPath && (
                   <Link
                     to={app.detailPath}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-accent-blue to-accent-purple px-5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                    className="btn-gradient inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium text-white"
                   >
                     Learn More
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 )}
-                <a
-                  href={app.appStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-light-border bg-white px-5 text-sm font-medium text-light-heading transition-all duration-200 hover:border-accent-blue/40 hover:text-accent-blue"
-                >
-                  View on App Store
-                  <ExternalLink className="h-4 w-4" />
-                </a>
               </div>
             </motion.article>
           ))}

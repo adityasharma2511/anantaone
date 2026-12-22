@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:netlify": "netlify dev",
+    "dev:netlify": "npx netlify-cli dev",
     "build": "vite build",
     "generate:favicons": "node scripts/generate-favicons.mjs",
     "preview": "vite preview",

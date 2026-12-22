@@ -63,27 +63,27 @@ function collectionTreeSoftwareApplication() {
 }
 
 const homeSeo = {
-  title: 'Shopify Development & AI Automation Agency | Ananta One',
+  title: 'Software Development Agency | Custom Apps & Integrations | Ananta One',
   description:
-    'Ananta One is a Shopify development agency specializing in custom apps, store builds, migrations, and AI automation for ecommerce businesses worldwide.',
+    'Ananta One is a software development agency for custom web apps, API integrations, CRM systems, and WordPress. We also build ecommerce products. Partner with us to design, build, and scale.',
   keywords:
-    'Shopify development, Shopify agency, custom Shopify apps, AI automation, ecommerce development, Ananta One',
+    'software development agency, custom software development, web application development, API integrations, CRM development, WordPress development, custom ecommerce software, Ananta One',
   canonical: absoluteUrl(ROUTES.home),
   image: SITE.defaultImage,
-  imageAlt: SITE.defaultImageAlt,
+  imageAlt: 'Ananta One software development agency',
   ogType: 'website',
   jsonLd: null,
 };
 
 const shopifySeo = {
-  title: 'Shopify Apps by Ananta One | Collection Tree & More',
+  title: 'Our Products | Software Built by Ananta One',
   description:
-    'Explore Shopify apps built by Ananta One — including Collection Tree for nested subcollections, drag-and-drop sorting, smart collection rules, and SEO-friendly breadcrumbs.',
+    'Explore software products engineered by Ananta One: in-house apps in production, starting with Collection Tree for Shopify merchants and complex catalogs.',
   keywords:
-    'Shopify apps, Ananta One apps, Collection Tree Shopify app, Shopify subcategories, Shopify collection management',
+    'Ananta One software products, custom software company, Collection Tree app, in-house software development, ecommerce software products',
   canonical: absoluteUrl(ROUTES.shopify),
   image: SITE.defaultImage,
-  imageAlt: 'Ananta One Shopify apps',
+  imageAlt: 'Software products by Ananta One',
   ogType: 'website',
   jsonLd: {
     '@context': 'https://schema.org',
@@ -92,9 +92,9 @@ const shopifySeo = {
         '@type': 'WebPage',
         '@id': absoluteUrl(`${ROUTES.shopify}#webpage`),
         url: absoluteUrl(ROUTES.shopify),
-        name: 'Shopify Apps by Ananta One',
+        name: 'Our Products | Software Built by Ananta One',
         description:
-          'Explore Shopify apps built by Ananta One for collection management, navigation, and merchant productivity.',
+          'In-house software products from Ananta One, including Collection Tree for collection hierarchies, discovery, and storefront navigation.',
         isPartOf: { '@id': SITE.websiteId },
         about: { '@id': SITE.organizationId },
         inLanguage: 'en-IN',
@@ -103,14 +103,14 @@ const shopifySeo = {
       {
         ...breadcrumbList([
           { name: 'Home', path: ROUTES.home },
-          { name: 'Shopify Apps', path: ROUTES.shopify },
+          { name: 'Products', path: ROUTES.shopify },
         ]),
         '@id': absoluteUrl(`${ROUTES.shopify}#breadcrumb`),
       },
       {
         '@type': 'ItemList',
         '@id': absoluteUrl(`${ROUTES.shopify}#applist`),
-        name: 'Shopify Apps by Ananta One',
+        name: 'Software products by Ananta One',
         numberOfItems: publishedShopifyApps.length,
         itemListElement: publishedShopifyApps.map((app, index) => ({
           '@type': 'ListItem',
@@ -132,13 +132,13 @@ const shopifySeo = {
 };
 
 const collectionTreeSeo = {
-  title: 'Collection Tree — Shopify Subcategory App | Ananta One',
-  description: `${collectionTreeApp.tagline} Rated ${collectionTreeApp.rating}/5 on the Shopify App Store. $5.99/month with a 7-day free trial.`,
+  title: 'Collection Tree: Discover | Product by Ananta One',
+  description: `${collectionTreeApp.tagline} A software product by Ananta One. ${collectionTreeApp.rating}/5 (${collectionTreeApp.reviewCount} App Store reviews). From $5.99/mo with a 7-day free trial.`,
   keywords:
-    'Collection Tree, Shopify subcategories, nested collections Shopify, collection breadcrumbs, Shopify collection hierarchy, subcollection app',
+    'Collection Tree Discover, Ananta One product, nested collections app, search within collection, collection navigation software',
   canonical: absoluteUrl(ROUTES.collectionTree),
   image: SITE.defaultImage,
-  imageAlt: 'Collection Tree Shopify app by Ananta One',
+  imageAlt: 'Collection Tree product by Ananta One software agency',
   ogType: 'website',
   jsonLd: {
     '@context': 'https://schema.org',
@@ -147,7 +147,7 @@ const collectionTreeSeo = {
         '@type': 'WebPage',
         '@id': absoluteUrl(`${ROUTES.collectionTree}#webpage`),
         url: absoluteUrl(ROUTES.collectionTree),
-        name: 'Collection Tree — Shopify Subcategory App | Ananta One',
+        name: 'Collection Tree: Discover | Product by Ananta One',
         description: collectionTreeApp.description,
         isPartOf: { '@id': SITE.websiteId },
         about: { '@id': absoluteUrl(`${ROUTES.collectionTree}#app`) },
@@ -161,7 +161,7 @@ const collectionTreeSeo = {
       {
         ...breadcrumbList([
           { name: 'Home', path: ROUTES.home },
-          { name: 'Shopify Apps', path: ROUTES.shopify },
+          { name: 'Products', path: ROUTES.shopify },
           { name: collectionTreeApp.name, path: ROUTES.collectionTree },
         ]),
         '@id': absoluteUrl(`${ROUTES.collectionTree}#breadcrumb`),
@@ -202,8 +202,33 @@ const collectionTreeSeo = {
   },
 };
 
+const contactSeo = {
+  title: 'Contact & Project Enquiry | Ananta One',
+  description:
+    'Tell Ananta One about your software project: custom development, integrations, CRM, WordPress, or ecommerce. Submit an enquiry and our team will respond shortly.',
+  keywords:
+    'contact Ananta One, software development enquiry, project consultation, custom software quote, Ananta One contact',
+  canonical: absoluteUrl(ROUTES.contact),
+  image: SITE.defaultImage,
+  imageAlt: 'Contact Ananta One software development agency',
+  ogType: 'website',
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': absoluteUrl(`${ROUTES.contact}#webpage`),
+    url: absoluteUrl(ROUTES.contact),
+    name: 'Contact Ananta One',
+    description:
+      'Submit a project enquiry to Ananta One for custom software development, API integrations, CRM, WordPress, and ecommerce solutions.',
+    isPartOf: { '@id': SITE.websiteId },
+    about: { '@id': SITE.organizationId },
+    inLanguage: 'en-IN',
+  },
+};
+
 export const PAGE_SEO = {
   home: homeSeo,
   shopify: shopifySeo,
   collectionTree: collectionTreeSeo,
+  contact: contactSeo,
 };

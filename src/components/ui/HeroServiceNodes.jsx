@@ -44,15 +44,16 @@ function getPoint(angleDeg, radius) {
   };
 }
 
-function ServicePill({ node, large }) {
+function ServicePill({ node, large, light }) {
   const Icon = node.icon;
 
   return (
     <div
       className={cn(
-        'flex items-center gap-2.5 rounded-full border border-white/10',
-        'bg-[#12162b]/90 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md',
-        'transition-shadow duration-300 hover:border-white/20 hover:shadow-[0_8px_32px_rgba(109,40,255,0.25)]',
+        'flex items-center gap-2.5 rounded-full border backdrop-blur-md transition-shadow duration-300',
+        light
+          ? 'border-light-border bg-white/95 shadow-[0_8px_28px_rgba(21,23,31,0.08)] hover:border-primary/25 hover:shadow-[0_10px_32px_rgba(109,40,255,0.12)]'
+          : 'border-white/10 bg-[#12162b]/90 shadow-[0_8px_32px_rgba(0,0,0,0.35)] hover:border-white/20 hover:shadow-[0_8px_32px_rgba(109,40,255,0.25)]',
         large ? 'px-5 py-3' : 'px-3.5 py-2 sm:px-4 sm:py-2.5',
       )}
     >
@@ -66,7 +67,8 @@ function ServicePill({ node, large }) {
       />
       <span
         className={cn(
-          'whitespace-nowrap font-medium text-white/95',
+          'whitespace-nowrap font-medium',
+          light ? 'text-light-heading' : 'text-white/95',
           large ? 'text-sm' : 'text-[10px] sm:text-xs',
         )}
       >
@@ -114,7 +116,7 @@ function OrbitLine({ node, radius, center, orbitProgress, animated }) {
   );
 }
 
-function OrbitLines({ radius, center, orbitProgress, animated }) {
+function OrbitLines({ radius, center, orbitProgress, animated, light }) {
   const viewSize = center * 2;
 
   return (
@@ -126,8 +128,8 @@ function OrbitLines({ radius, center, orbitProgress, animated }) {
     >
       <defs>
         <linearGradient id="orbitLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.15" />
+          <stop offset="0%" stopColor="#06d6f6" stopOpacity={light ? 0.45 : 0.55} />
+          <stop offset="100%" stopColor="#6d28ff" stopOpacity={light ? 0.12 : 0.15} />
         </linearGradient>
       </defs>
 
@@ -137,8 +139,8 @@ function OrbitLines({ radius, center, orbitProgress, animated }) {
           cx={center}
           cy={center}
           r={radius * scale}
-          stroke="#8B5CF6"
-          strokeOpacity={0.07 + i * 0.035}
+          stroke={light ? '#6d28ff' : '#8B5CF6'}
+          strokeOpacity={light ? 0.06 + i * 0.025 : 0.07 + i * 0.035}
           strokeWidth="1"
           fill="none"
         />
@@ -158,7 +160,7 @@ function OrbitLines({ radius, center, orbitProgress, animated }) {
   );
 }
 
-function CenterLogo() {
+function CenterLogo({ light }) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.88 }}
@@ -166,19 +168,34 @@ function CenterLogo() {
       transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
       className="relative z-30"
     >
-      <div className="absolute -inset-4 rounded-[1.25rem] bg-accent-purple/30 blur-3xl" />
-      <div className="relative flex h-[200px] w-[200px] items-center justify-center rounded-[1.25rem] border border-accent-purple/35 bg-gradient-to-b from-[#141832]/95 to-[#0a0d1f]/95 p-4 shadow-[0_0_72px_rgba(109,40,255,0.28)] backdrop-blur-sm">
+      <div
+        className={cn(
+          'absolute -inset-2 rounded-[1.25rem] blur-2xl',
+          light ? 'bg-secondary/[0.06]' : 'bg-secondary/12',
+        )}
+      />
+      <div
+        className={cn(
+          'relative flex h-[200px] w-[200px] items-center justify-center rounded-[1.25rem] border p-4 backdrop-blur-sm',
+          light
+            ? 'border-light-border bg-white shadow-[0_8px_24px_rgba(21,23,31,0.08)]'
+            : 'border-white/[0.08] bg-gradient-to-b from-[#181a24]/98 to-[#0e0f16]/98 shadow-[0_8px_28px_rgba(21,23,31,0.35)]',
+        )}
+      >
         <img
           src={anantaLogo}
           alt="Ananta One"
-          className="h-[200px] w-[200px] object-contain drop-shadow-[0_0_18px_rgba(6,214,246,0.25)]"
+          className={cn(
+            'h-[200px] w-[200px] object-contain',
+            light ? '' : 'drop-shadow-[0_0_10px_rgba(6,214,246,0.15)]',
+          )}
         />
       </div>
     </motion.div>
   );
 }
 
-function OrbitPill({ node, radius, orbitProgress, large, index, animated }) {
+function OrbitPill({ node, radius, orbitProgress, large, index, animated, light }) {
   const x = useTransform(orbitProgress, (progress) => {
     const angle = node.angle + progress * 360;
     return getPoint(angle, radius).x;
@@ -203,7 +220,7 @@ function OrbitPill({ node, radius, orbitProgress, large, index, animated }) {
           translateY: '-50%',
         }}
       >
-        <ServicePill node={node} large={large} />
+        <ServicePill node={node} large={large} light={light} />
       </motion.div>
     );
   }
@@ -218,12 +235,13 @@ function OrbitPill({ node, radius, orbitProgress, large, index, animated }) {
         translateY: '-50%',
       }}
     >
-      <ServicePill node={node} large={large} />
+      <ServicePill node={node} large={large} light={light} />
     </motion.div>
   );
 }
 
-export function HeroServiceNodes() {
+export function HeroServiceNodes({ variant = 'dark' }) {
+  const light = variant === 'light';
   const isMobile = useIsMobile();
   const prefersReducedMotion = useReducedMotion();
   const { ref, size } = useSquareSize();
@@ -256,12 +274,18 @@ export function HeroServiceNodes() {
         style={{ width: size, height: size }}
       >
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-purple/12 blur-3xl"
-          style={{ width: size * 0.92, height: size * 0.92 }}
+          className={cn(
+            'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl',
+            light ? 'bg-secondary/[0.05]' : 'bg-secondary/8',
+          )}
+          style={{ width: size * 0.78, height: size * 0.78 }}
         />
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-blue/8 blur-[100px]"
-          style={{ width: size * 0.55, height: size * 0.55 }}
+          className={cn(
+            'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[64px]',
+            light ? 'bg-primary/[0.04]' : 'bg-primary/[0.06]',
+          )}
+          style={{ width: size * 0.42, height: size * 0.42 }}
         />
 
         <OrbitLines
@@ -269,10 +293,11 @@ export function HeroServiceNodes() {
           center={center}
           orbitProgress={orbitProgress}
           animated={animated}
+          light={light}
         />
 
         <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-          <CenterLogo />
+          <CenterLogo light={light} />
         </div>
 
         {heroNodes.map((node, index) => (
@@ -284,6 +309,7 @@ export function HeroServiceNodes() {
             large={largePills}
             index={index}
             animated={animated}
+            light={light}
           />
         ))}
       </div>

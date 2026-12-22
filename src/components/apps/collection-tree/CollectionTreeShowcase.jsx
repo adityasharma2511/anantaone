@@ -5,25 +5,25 @@ import collectionTreeImg from '@/assets/images/collection-tree.png';
 
 const showcaseItems = [
   {
-    id: 'admin',
-    label: 'Clean Admin UI',
-    title: 'Manage subcategories with drag-and-drop simplicity',
+    id: 'hierarchy',
+    label: 'Collection Hierarchy',
+    title: 'Unlimited nested subcollections',
     description:
-      'Reorder subcollections visually, map parent-child relationships, and keep large catalogs organized without touching code.',
+      'Map parent-child relationships in admin and give shoppers a clear path through large catalogs, with drag-and-drop subcategory sorting.',
   },
   {
-    id: 'storefront',
-    label: 'Storefront Widget',
-    title: 'Show subcategories on collection pages',
+    id: 'search',
+    label: 'Product Discovery',
+    title: 'Search Within Collections',
     description:
-      'Display nested subcategories where shoppers need them — fully customizable to match your theme and brand.',
+      'Let customers search for products inside the collection they are browsing so they find what they need without leaving the page.',
   },
   {
-    id: 'seo',
-    label: 'SEO & Navigation',
-    title: 'Auto-generated breadcrumbs for every level',
+    id: 'breadcrumbs',
+    label: 'Storefront Navigation',
+    title: 'Dynamic breadcrumb navigation',
     description:
-      'Dynamic breadcrumbs reflect your hierarchy, improve internal linking, and help customers discover products faster.',
+      'Auto-generated breadcrumbs reflect your nested hierarchy and help shoppers understand where they are in your store.',
   },
 ];
 
@@ -34,7 +34,7 @@ export function CollectionTreeShowcase() {
         <SectionHeading
           label="Product Showcase"
           title="Built for Merchants, Loved by Shoppers"
-          subtitle="From admin to storefront — Collection Tree keeps navigation clean at every touchpoint."
+          subtitle="Organize collections and simplify discovery, from admin to storefront."
           variant="light"
         />
 
@@ -70,7 +70,7 @@ export function CollectionTreeShowcase() {
                   transition={{ type: 'spring', stiffness: 260, damping: 22 }}
                   className="relative"
                 >
-                  <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-accent-blue/10 to-accent-purple/10 blur-xl" />
+                  <div className="brand-glow-frame absolute -inset-3 rounded-3xl blur-xl" />
                   <div className="relative overflow-hidden rounded-2xl border border-light-border bg-light-card p-3 shadow-lg">
                     <img
                       src={collectionTreeImg}

@@ -5,6 +5,7 @@ import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { HomePage } from '@/pages/HomePage';
 import { ShopifyAppsPage } from '@/pages/ShopifyAppsPage';
 import { CollectionTreePage } from '@/pages/CollectionTreePage';
+import { ContactPage } from '@/pages/ContactPage';
 import { ROUTES } from '@/constants/routes';
 
 function AppLayout({ children }) {
@@ -43,6 +44,14 @@ function App() {
           element={
             <AppLayout>
               <CollectionTreePage />
+            </AppLayout>
+          }
+        />
+        <Route
+          path={ROUTES.contact}
+          element={
+            <AppLayout>
+              <ContactPage />
             </AppLayout>
           }
         />

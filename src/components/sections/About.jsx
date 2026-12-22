@@ -17,20 +17,20 @@ export function About() {
 
           <motion.div {...ANIMATION.fadeUp} className="space-y-5 text-light-muted">
             <p className="text-base leading-relaxed sm:text-lg">
-              <span className="font-medium text-light-heading">Ananta</span> — a
-              Sanskrit word meaning &ldquo;infinite&rdquo; — reflects our belief
+              <span className="font-medium text-light-heading">Ananta</span>, a
+              Sanskrit word meaning &ldquo;infinite&rdquo;, reflects our belief
               that every business challenge has limitless solutions waiting to be
               discovered.
             </p>
             <p className="text-base leading-relaxed sm:text-lg">
-              {BRAND.name} is a specialized agency focused on Shopify development,
-              custom software, and AI automation. We partner with ecommerce
-              businesses worldwide to build stores that convert, apps that solve
-              real problems, and automations that scale operations.
+              {BRAND.name} is a software development agency. We partner with
+              businesses worldwide to build custom applications, ecommerce
+              experiences, WordPress sites, API integrations, and CRM tooling,
+              plus products like our Collection Tree Shopify app.
             </p>
             <p className="text-base leading-relaxed sm:text-lg">
               Our approach goes beyond project delivery. We invest in long-term
-              partnerships — continuously optimizing, automating, and scaling your
+              partnerships by continuously optimizing, automating, and scaling your
               business as it grows.
             </p>
           </motion.div>

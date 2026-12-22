@@ -5,13 +5,21 @@ const EnquiryModalContext = createContext(null);
 
 export function EnquiryModalProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [enquiryTypePreset, setEnquiryTypePreset] = useState('');
 
-  const openModal = useCallback(() => setIsOpen(true), []);
-  const closeModal = useCallback(() => setIsOpen(false), []);
+  const openModal = useCallback((options) => {
+    setEnquiryTypePreset(options?.enquiryType ?? '');
+    setIsOpen(true);
+  }, []);
+
+  const closeModal = useCallback(() => {
+    setIsOpen(false);
+    window.setTimeout(() => setEnquiryTypePreset(''), 300);
+  }, []);
 
   const value = useMemo(
-    () => ({ isOpen, openModal, closeModal }),
-    [isOpen, openModal, closeModal],
+    () => ({ isOpen, openModal, closeModal, enquiryTypePreset }),
+    [isOpen, openModal, closeModal, enquiryTypePreset],
   );
 
   return (

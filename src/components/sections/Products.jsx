@@ -10,8 +10,8 @@ export function Products() {
       <Container>
         <SectionHeading
           label="Our Products"
-          title="Powerful Apps for Shopify Merchants"
-          subtitle="Shopify apps crafted from real merchant pain points — built to solve problems and scale with your business."
+          title="Products We Build & Maintain"
+          subtitle="In-house software in production for real users, including Collection Tree, our Shopify app for nested collections and storefront navigation."
           variant="light"
         />
 
@@ -24,6 +24,7 @@ export function Products() {
               image={product.image}
               appStoreUrl={product.appStoreUrl}
               learnMoreUrl={product.detailPath}
+              useAppStoreBadge={product.useAppStoreBadge}
               index={index}
             />
           ))}

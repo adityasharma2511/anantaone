@@ -4,7 +4,7 @@ export const SITE = {
   tagline: 'One Problem. Infinite Solutions.',
   email: 'experts@anantaone.in',
   defaultImage: 'https://anantaone.in/og-image.png',
-  defaultImageAlt: 'Ananta One logo',
+  defaultImageAlt: 'Ananta One software development agency',
   twitter: '@anantaone',
   locale: 'en_IN',
   organizationId: 'https://anantaone.in/#organization',

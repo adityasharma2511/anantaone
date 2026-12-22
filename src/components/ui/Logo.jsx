@@ -73,8 +73,8 @@ function LogoIconText({
 }
 
 /** Larger icon + wordmark — desktop header (no white background) */
-function LogoHeaderDesktop() {
-  return <LogoIconText size="xl" showTagline className="gap-3" />;
+function LogoHeaderDesktop({ light }) {
+  return <LogoIconText size="xl" light={light} showTagline className="gap-3" />;
 }
 
 /** Full logo for light backgrounds (footer alternative / future use) */
@@ -99,13 +99,11 @@ export function Logo({
   if (variant === 'header') {
     return (
       <div className={cn('inline-flex items-center', className)}>
-        {/* Mobile & tablet: icon + white wordmark */}
         <div className="lg:hidden">
-          <LogoIconText size="sm" showTagline />
+          <LogoIconText size="sm" light={light} showTagline />
         </div>
-        {/* Desktop: larger icon + wordmark, no white background */}
         <div className="hidden lg:block">
-          <LogoHeaderDesktop />
+          <LogoHeaderDesktop light={light} />
         </div>
       </div>
     );

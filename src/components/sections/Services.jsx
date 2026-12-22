@@ -10,8 +10,8 @@ export function Services() {
       <Container>
         <SectionHeading
           label="What We Do"
-          title="End-to-End Solutions for Your Ecommerce Growth"
-          subtitle="From store builds to AI-powered automation — we deliver comprehensive solutions that drive measurable results."
+          title="Software Built for How You Work"
+          subtitle="From custom apps and CRMs to Shopify, WordPress, and API integrations, we ship reliable software that moves your business forward."
           variant="light"
         />
 
@@ -24,6 +24,10 @@ export function Services() {
               icon={service.icon}
               iconBg={service.iconBg}
               iconColor={service.iconColor}
+              href={service.href}
+              linkLabel={service.linkLabel}
+              external={service.external}
+              enquiryType={service.enquiryType}
               index={index}
             />
           ))}

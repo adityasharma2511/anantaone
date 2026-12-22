@@ -11,7 +11,7 @@ export const SECTION_IDS = {
   stats: 'stats',
   services: 'services',
   products: 'products',
-  process: 'process',
+  enquiry: 'enquiry',
   whyUs: 'why-us',
   about: 'about',
   contact: 'contact',

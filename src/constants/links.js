@@ -5,6 +5,7 @@ export const EXTERNAL_LINKS = {
     collectionTree: 'https://apps.shopify.com/collection-tree',
     storeRadar: 'https://apps.shopify.com/order-radar',
   },
+  storeRadar: 'https://storeradar.app/request-shopify-store-audit',
   social: {
     linkedin: 'https://linkedin.com/company/anantaone',
     twitter: 'https://x.com/anantaone',

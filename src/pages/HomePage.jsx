@@ -1,8 +1,8 @@
 import { Hero } from '@/components/sections/Hero';
-import { Stats } from '@/components/sections/Stats';
+import { ServicesMarquee } from '@/components/sections/ServicesMarquee';
 import { Services } from '@/components/sections/Services';
 import { Products } from '@/components/sections/Products';
-import { Process } from '@/components/sections/Process';
+import { HomeEnquiry } from '@/components/sections/HomeEnquiry';
 import { WhyChooseUs } from '@/components/sections/WhyChooseUs';
 import { About } from '@/components/sections/About';
 import { CTA } from '@/components/sections/CTA';
@@ -13,10 +13,10 @@ export function HomePage() {
     <>
       <PageSeo page="home" />
       <Hero />
-      <Stats />
+      <ServicesMarquee />
       <Services />
       <Products />
-      <Process />
+      <HomeEnquiry />
       <WhyChooseUs />
       <About />
       <CTA />

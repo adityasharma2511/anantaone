@@ -12,8 +12,8 @@ export function Footer() {
         <div className="mx-auto flex max-w-md flex-col items-center text-center">
           <Logo variant="default" size="md" />
           <p className="mt-5 text-sm leading-relaxed text-muted">
-            {BRAND.name} — Shopify development, custom apps, and AI automation
-            for ecommerce businesses worldwide.
+            {BRAND.name}: custom software development, integrations, and ecommerce
+            solutions for businesses worldwide.
           </p>
           <a
             href={`mailto:${BRAND.email}`}

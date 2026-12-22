@@ -22,7 +22,12 @@ export function SectionHeading({
       )}
     >
       {label && (
-        <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-accent-blue">
+        <span
+          className={cn(
+            'mb-3 inline-block text-xs font-semibold uppercase tracking-widest',
+            isLight ? 'text-primary-dark' : 'text-primary',
+          )}
+        >
           {label}
         </span>
       )}

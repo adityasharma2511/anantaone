@@ -9,12 +9,13 @@ export const shopifyApps = [
     slug: 'collection-tree',
     name: 'Collection Tree',
     description:
-      'Organize and showcase your product collections with an intuitive tree-based navigation. Help customers discover products faster and boost conversion rates.',
+      'Shopify app for nested subcategories, Search Within Collections, visual widgets, and dynamic breadcrumbs for stores that outgrow flat collections.',
     image: collectionTreeImg,
     appStoreUrl: EXTERNAL_LINKS.shopifyAppStore.collectionTree,
     detailPath: ROUTES.collectionTree,
     showOnHome: true,
     published: true,
+    useAppStoreBadge: true,
   },
   {
     id: 'store-radar',

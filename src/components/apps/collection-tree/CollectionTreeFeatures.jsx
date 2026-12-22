@@ -9,8 +9,8 @@ export function CollectionTreeFeatures() {
       <Container>
         <SectionHeading
           label="Features"
-          title="Everything You Need for Structured Collections"
-          subtitle="Build nested subcollections, automate sorting, and improve navigation — all from a clean merchant-friendly UI."
+          title="Organize Collections. Improve Discovery."
+          subtitle="Nested subcategories, in-collection search, visual widgets, and breadcrumbs, built for Shopify 2.0 themes."
           variant="light"
         />
 
