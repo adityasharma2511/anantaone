@@ -2,7 +2,7 @@ import { ROUTES } from '@/constants/routes';
 import { EXTERNAL_LINKS } from '@/constants/links';
 import { collectionTreeApp } from '@/data/collectionTree';
 import { publishedShopifyApps } from '@/data/products';
-import { SITE, absoluteUrl } from '@/constants/site';
+import { HOME_SEO, SITE, absoluteUrl } from '@/constants/site';
 
 function breadcrumbList(items) {
   return {
@@ -63,14 +63,12 @@ function collectionTreeSoftwareApplication() {
 }
 
 const homeSeo = {
-  title: 'Software Development Agency | Custom Apps & Integrations | Ananta One',
-  description:
-    'Ananta One is a software development agency for custom web apps, API integrations, CRM systems, and WordPress. We also build ecommerce products. Partner with us to design, build, and scale.',
-  keywords:
-    'software development agency, custom software development, web application development, API integrations, CRM development, WordPress development, custom ecommerce software, Ananta One',
+  title: HOME_SEO.title,
+  description: HOME_SEO.description,
+  keywords: HOME_SEO.keywords,
   canonical: absoluteUrl(ROUTES.home),
   image: SITE.defaultImage,
-  imageAlt: 'Ananta One software development agency',
+  imageAlt: SITE.defaultImageAlt,
   ogType: 'website',
   jsonLd: null,
 };
